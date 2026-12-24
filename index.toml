@@ -42,7 +42,7 @@ name = "nvidia"
 maintainers = [
     { name = "Jonathan Dekhtiar", email = "jdekhtiar@nvidia.com" },
 ]
-registry = "https://variants-index.wheelnext.dev/"
+registry = "https://pypi.nvidia.com/nvidia-variants/0.2.0.0/"
 packages = [
     "nvidia-cublas",
     "nvidia-cuda-cccl",
