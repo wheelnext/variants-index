@@ -30,6 +30,7 @@ VARIANT_VALIDATOR = jsonschema_rs.Draft202012Validator(
 logger = logging.getLogger(__name__)
 
 VARIANT_JSON_FILE_REGEX = re.compile(r"\S*-(.*)-variants\.json")
+VALIDATION_VARIANT_LABEL_REGEX = re.compile(r"[0-9a-z._]+")
 VARIANT_WHL_FILE_REGEX = re.compile(
     r"(?P<base_wheel_name>                "  # <base_wheel_name> group (without variant)
     r"  (?P<namever>                      "  # "namever" group contains <name>-<ver>
