@@ -9,9 +9,6 @@ on:
 
 jobs:
   build-index:
-    permissions:
-      contents: write # Needed for GH pages updates
-
     runs-on: ubuntu-24.04
     concurrency:
       group: ${{ github.workflow }}-${{ github.ref }}
@@ -40,8 +37,29 @@ jobs:
         run: |
           uv run main.py
 
+      - uses: actions/upload-artifact@v7
+        with:
+          path: build
+
+
+  publish:
+    #if: github.ref == 'refs/heads/master'
+
+    #permissions:
+    #  contents: write # Needed for GH pages updates
+
+    runs-on: ubuntu-24.04
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/download-artifact@v8
+
       - name: Publish pages
-        if: github.ref == 'refs/heads/master'
         run: |
           commit=${GITHUB_SHA::7}
           version=$(grep '^version' pyproject.toml | cut -d '"' -f2)
@@ -68,5 +86,5 @@ jobs:
             echo "No changes to publish, skipping commit."
           else
             git commit -m "Publish Wheel Variant Index for $commit"
-            git push --set-upstream origin gh-pages
+            #git push --set-upstream origin gh-pages
           fi
