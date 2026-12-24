@@ -4,14 +4,11 @@ on:
   push:
     branches:
       - master
-
+  pull_request:
   workflow_dispatch:
 
 jobs:
   build-index:
-    permissions:
-      contents: write # Needed for GH pages updates
-
     runs-on: ubuntu-24.04
     concurrency:
       group: ${{ github.workflow }}-${{ github.ref }}
@@ -40,8 +37,32 @@ jobs:
         run: |
           uv run main.py
 
+      - uses: actions/upload-artifact@v7
+        with:
+          path: build
+
+
+  publish:
+    needs: build-index
+    if: github.ref == 'refs/heads/master'
+
+    permissions:
+      contents: write # Needed for GH pages updates
+
+    runs-on: ubuntu-24.04
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/download-artifact@v8
+        with:
+          path: build
+
       - name: Publish pages
-        if: github.ref == 'refs/heads/master'
         run: |
           commit=${GITHUB_SHA::7}
           version=$(grep '^version' pyproject.toml | cut -d '"' -f2)
