@@ -1,0 +1,82 @@
+{
+    "$schema": "https://variants-schema.wheelnext.dev/v0.2.0.json",
+    "default-priorities": {
+        "namespace": [
+            "x86_64",
+            "aarch64",
+            "blas_lapack"
+        ]
+    },
+    "providers": {
+        "aarch64": {
+            "requires": [
+                "aarch64-variant-provider"
+            ]
+        },
+        "blas_lapack": {
+            "static-properties": {
+                "provider": [
+                    "accelerate",
+                    "openblas",
+                    "openblas64",
+                    "mkl"
+                ]
+            }
+        },
+        "x86_64": {
+            "requires": [
+                "x86_64-variant-provider"
+            ]
+        }
+    },
+    "variants": {
+        "armv8.6a_openblas64": {
+            "aarch64": {
+                "version": [
+                    "8.6a"
+                ]
+            },
+            "blas_lapack": {
+                "provider": [
+                    "openblas64"
+                ]
+            }
+        },
+        "x8664v3_openblas64": {
+            "blas_lapack": {
+                "provider": [
+                    "openblas64"
+                ]
+            },
+            "x86_64": {
+                "level": [
+                    "v3"
+                ]
+            }
+        },
+        "x8664v4_mkl": {
+            "blas_lapack": {
+                "provider": [
+                    "mkl"
+                ]
+            },
+            "x86_64": {
+                "level": [
+                    "v4"
+                ]
+            }
+        },
+        "x8664v4_openblas64": {
+            "blas_lapack": {
+                "provider": [
+                    "openblas64"
+                ]
+            },
+            "x86_64": {
+                "level": [
+                    "v4"
+                ]
+            }
+        }
+    }
+}

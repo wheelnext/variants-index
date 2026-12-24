@@ -1,5 +1,5 @@
 {
-    "$schema": "https://variants-schema.wheelnext.dev/v0.0.3.json",
+    "$schema": "https://variants-schema.wheelnext.dev/peps/850/v0.2.0.json",
     "default-priorities": {
         "namespace": [
             "nvidia"
@@ -9,7 +9,7 @@
         "nvidia": {
             "plugin-api": "nvidia_variant_provider.plugin:NvidiaVariantPlugin",
             "requires": [
-                "nvidia-variant-provider>=0.0.2,<1.0.0"
+                "nvidia-variant-provider>=0.0.1,<1.0.0"
             ]
         }
     },
