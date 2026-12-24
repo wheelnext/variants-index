@@ -42,7 +42,7 @@ VARIANT_WHL_FILE_REGEX = re.compile(
     r"  - (?P<plat>[^\s-]+?)              "  # "-" <plat> tag
     r")                                   "  # end of <base_wheel_name> group
     r"(?: - (?P<variant_label>            "  # optional <variant_label>
-    r"     [0-9a-z._]{1,16}              "
+    rf"     {VALIDATION_VARIANT_LABEL_REGEX.pattern}"
     r"    )                               "
     r")?                                  "
     r"\.whl                               "  # ".whl" suffix
