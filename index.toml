@@ -89,28 +89,28 @@ packages = [
     "pytorch-triton-xpu"
 ]
 
-[[index]]
-name = "cupy"
-maintainers = [
-    { name = "Jonathan Dekhtiar", email = "jdekhtiar@nvidia.com" },
-    { name = "Leo Fang", email = "leof@nvidia.com" },
-]
-registry = "https://variants-index.wheelnext.dev/"
-packages = [
-    "cupy"
-]
-
-[[index]]
-name = "transformer-engine"
-maintainers = [
-    { name = "Jonathan Dekhtiar", email = "jdekhtiar@nvidia.com" },
-    { name = "Kirthi Shankar Sivamani", email = "ksivamani@nvidia.com" },
-]
-registry = "https://variants-index.wheelnext.dev/"
-packages = [
-    "transformer-engine",
-    "transformer-engine-lib"
-]
+# [[index]]
+# name = "cupy"
+# maintainers = [
+#     { name = "Jonathan Dekhtiar", email = "jdekhtiar@nvidia.com" },
+#     { name = "Leo Fang", email = "leof@nvidia.com" },
+# ]
+# registry = "https://variants-index.wheelnext.dev/"
+# packages = [
+#     "cupy"
+# ]
+# 
+# [[index]]
+# name = "transformer-engine"
+# maintainers = [
+#     { name = "Jonathan Dekhtiar", email = "jdekhtiar@nvidia.com" },
+#     { name = "Kirthi Shankar Sivamani", email = "ksivamani@nvidia.com" },
+# ]
+# registry = "https://variants-index.wheelnext.dev/"
+# packages = [
+#     "transformer-engine",
+#     "transformer-engine-lib"
+# ]
 
 # [[index]]
 # name = "rapids"
